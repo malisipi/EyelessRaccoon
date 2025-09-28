@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <title>Eyeless Raccoon</title>
+        <link rel="stylesheet" href="./css/editor.css" />
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦝</text></svg>">
+        <script src="./js/object_manager.js"></script>
+        <script src="./js/node_manager.js"></script>
+        <script src="./js/asset_loader.js"></script>
+        <script src="./js/save_load_manager.js"></script>
+        <script src="./js/screen_manager.js"></script>
+        <script src="./js/export_as_java_class.js"></script>
+        <script src="./js/custom_font_loader.js"></script>
+        <script src="./js/scene_manager.js" defer></script>
+        <script src="./js/context_menu.js" defer></script>
+        <script src="./js/object_panel.js" defer></script>
+        <style id="custom-font"></style>
+    </head>
+    <body oncontextmenu="return false;">
+        <div class="panels">
+            <details open>
+                <summary>Scene</summary>
+                <div class="scene panel">
+                    <div class="section">
+                        <div class="component">
+                            <span class="label">Package Name</span>
+                            <input class="input scene-package-name" value="com.example.app" />
+                        </div>
+                        <div class="component">
+                            <span class="label">Class Name</span>
+                            <input class="input scene-class-name" value="IScene" />
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <details open>
+                <summary>Nodes</summary>
+                <div class="nodes-control panel" style="margin-bottom: 4px;">
+                    <div class="section">
+                        <div class="component">
+                            <span class="label">Move Node</span>
+                            <div class="input" value="IScene">
+                                <span onclick="window.__er.node_manager.move_up();">⬆️</span>
+                                <span onclick="window.__er.node_manager.move_down();">⬇️</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nodes panel">
+                    <div class="root">Scene</div>
+                </div>
+            </details>
+            <details open>
+                <summary>Asset Manager</summary>
+                <div class="assets panel">
+                    <div class="root">/ (root)</div>
+                </div>
+            </details>
+            <details open class="visible-if-object-selected">
+                <summary>Object</summary>
+                <div class="object panel"></div>
+            </details>
+            <details open>
+                <summary>Screen</summary>
+                <div class="device panel">
+                    <input type="button" value="Focus to Screen" onclick="__er.screen_manager.focus();"/>
+                </div>
+            </details>
+        </div>
+        <div class="menu">
+            <div class="menu-item">
+                <div class="menu-label">File</div>
+                <div class="submenu">
+                    <div class="menu-label" onclick="location.reload();">New</div>
+                    <div class="menu-label" onclick="window.__er.save_load_manager.open();">Open</div>
+                    <div class="menu-label" onclick="window.__er.save_load_manager.save();">Save</div>
+                    <div class="menu-label" onclick="window.__er.save_load_manager.save(true);">Save As</div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-label">Export</div>
+                <div class="submenu">
+                    <div class="menu-label" onclick="__er.export.as_java_class();">As Java Class</div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-label">Load</div>
+                <div class="submenu">
+                    <div class="menu-label" onclick="__er.asset_loader.open_folder();">Assets</div>
+                    <div class="menu-label" onclick="__er.font_loader.load();">Font</div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-label" onclick="alert('Eyeless Raccoon by malisipi');">About</div>
+            </div>
+            <div class="menu-text active-file-name">Untitled File</div>
+        </div>
+        <div class="editor-space">
+            <div class="screen"></div>
+        </div>
+        <div class="context-menu" style="--x: 42px; -y:95px;">
+            <div class="item add-object" onclick="__er.object_manager.new();">New Object</div>
+            <span  class="visible-if-object-selected">
+                <div class="divider"></div>
+                <div class="item add-object" onclick="__er.object_manager.select(null);">Unselect</div>
+                <div class="item add-object" onclick="__er.object_manager.clone(__er.object_manager.selected);">Clone</div>
+                <div class="item add-object" onclick="__er.object_manager.delete(__er.object_manager.selected);">Delete</div>
+            </span>
+        </div>
+    </body>
+</html>

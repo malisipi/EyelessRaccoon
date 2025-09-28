@@ -1,0 +1,309 @@
+* {
+    box-sizing: border-box;
+    font-family: "Fira Sans";
+    font-size: 14px;
+    color: #000000;
+    color-scheme: dark;
+}
+
+input, select {
+    max-width: 120px;
+    accent-color: #000000;
+    background-color: #DDDDDD;
+    border: 1px solid #0007;
+    border-radius: 4px;
+
+    &[type="number"]{
+        max-width: 80px;
+    }
+}
+
+body {
+    background: #222222;
+    cursor: default;
+    user-select: none;
+    --screen-width: 1520px;
+    --screen-height: 720px;
+
+    & .panels { /* Only for panel globals */
+        position: fixed;
+        top: 24px;
+        right: 20px; /* 24px - 4px padding right */
+        width: 304px; /* 300px + 4px padding right */
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        overflow-y: auto;
+        max-height: calc(100dvh - 48px); /* 24px*2 */
+        padding-right: 4px;
+
+        & details {
+            display: flex;
+            flex-direction: column;
+            &[open]{
+                gap: 4px;
+            }
+
+            & summary, .panel {
+                background: #CCCCCC;
+                padding: 4px;
+                border-radius: 4px;
+
+                & .section {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2px;
+
+                    & > .label {
+                        font-size: 18px;
+                        font-weight: 700;
+                        text-decoration: underline;
+                    }
+                    & .component {
+                        padding: 0 8px;
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        gap: 4px;
+                        border-radius: 4px;
+                        &[data-type="bool"]{
+                            flex-direction: row-reverse;
+                        }
+                        &[data-type*="vec2"] input{
+                            max-width: 50px;
+                        }
+                        &[data-type*="vec3"] input{
+                            max-width: 40px;
+                        }
+                        &[data-type*="vec4"] input{
+                            max-width: 35px;
+                        }
+                        &:hover {
+                            background: #AAAAAA;
+                        }
+
+                        & .label {
+                            flex-grow: 1;
+                        }
+                        & .input {
+                            display: flex;
+                            flex-direction: row;
+                            gap: 2px;
+                            align-items: center;
+                            font-family: monospace;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    & .panels {
+        & .nodes.panel {
+            min-height: 50px;
+            max-height: 125px;
+            overflow-y: auto;
+            resize: vertical;
+            &[style*="height"]{ /* If resized */
+                max-height: unset;
+            }
+
+            & .root, & .child {
+                padding: 1px;
+                border-radius: 4px;
+                &:hover {
+                    background: #AAAAAA;
+                }
+            }
+            & .root::before {
+                content: "➡️";
+                margin-right: 4px;
+            }
+            & .child {
+                &[selected]{
+                    border-left: 4px solid #000000;
+                    &::before {
+                        margin-left: 4px;
+                    }
+                }
+                &::before {
+                    content: "↘️";
+                    margin-left: 8px;
+                    margin-right: 4px;
+                }
+            }
+        }
+        & .assets.panel {
+            min-height: 50px;
+            max-height: 125px;
+            overflow-y: auto;
+            resize: vertical;
+            &[style*="height"]{ /* If resized */
+                max-height: unset;
+            }
+
+            & .root, & .child {
+                padding: 1px;
+                border-radius: 4px;
+                &:hover {
+                    background: #AAAAAA;
+                }
+            }
+            & .root::before {
+                content: "➡️";
+                margin-right: 4px;
+            }
+            & .child {
+                &::before {
+                    content: "↘️";
+                    margin-left: 8px;
+                    margin-right: 4px;
+                }
+            }
+        }
+    }
+
+    & .editor-space {
+        position: absolute;
+        top: 0px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: -1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 16000px;
+        height: 16000px;
+
+        & .screen {
+            background: white;
+            width: var(--screen-width);
+            height: var(--screen-height);
+            position: relative;
+            z-index: calc(-Infinity);
+            &::before {
+                position: absolute;
+                z-index: calc(Infinity);
+                content: "";
+                left: 120px;
+                right: 120px;
+                top: 0;
+                bottom: 0;
+                border: 4px solid #00FF00;
+                pointer-events: none;
+            }
+            &::after {
+                position: absolute;
+                z-index: calc(Infinity);
+                content: "";
+                left: 0;
+                right: 0;
+                top: 0;
+                bottom: 0;
+                border: 4px solid #FF0000;
+                pointer-events: none;
+                /*filter: drop-shadow(0px 0px 1px black) drop-shadow(0px 0px 2px black) drop-shadow(0px 0px 3px black);*/
+            }
+
+            & .object {
+                position: absolute;
+                --color: #00f;
+                --x: 0px;
+                --y: 0px;
+                --w: 80px;
+                --h: 80px;
+                --rx: 0deg;
+                --ry: 0deg;
+                --rz: 0deg;
+                --zindex: 0;
+                --fs: 16px;
+                --fc: #FFFFFF;
+                top: 0px;
+                left: 0px;
+                width: var(--w);
+                height: var(--h);
+                transform: translate(var(--x), var(--y)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+                transform-origin: center;
+                background: var(--image, color-mix(in srgb, var(--color), transparent));
+                background-size: 100% 100%;
+                background-repeat: no-repeat;
+                z-index: var(--zindex);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                &[selected] {
+                    z-index: calc(infinity);
+                    border: 4px solid black;
+                }
+                &::after {
+                    content: attr(er-text, "");
+                    font-size: var(--fs);
+                    color: var(--fc);
+                }
+            }
+        }
+    }
+
+    & .menu {
+        position: fixed;
+        top: 24px;
+        left: 24px;
+        display: flex;
+        gap: 4px;
+        & .menu-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            &:not(:hover) > .submenu {
+                display: none;
+            }
+            &:hover > .submenu {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+        & .menu-label {
+            background: #CCCCCC;
+            padding: 4px;
+            border-radius: 4px;
+
+            &:hover {
+                background: #AAAAAA;
+            }
+        }
+        & .menu-text {
+            color: #FFFFFF;
+            padding: 4px;
+        }
+    }
+
+    & .context-menu {
+        position: fixed;
+        top: var(--y);
+        left: var(--x);
+        width: 200px;
+        background: #CCCCCC;
+        padding: 4px;
+        border-radius: 4px;
+        display: none;
+
+        & .item {
+            padding: 4px 8px;
+            border-radius: 4px;
+            &:hover {
+                background: #AAAAAA;
+            }
+        }
+        & .divider {
+            border: 1px solid #0007;
+            margin: 4px 4px;
+        }
+    }
+}
+
+body:not(:has(.object[selected])) .visible-if-object-selected {
+    display: none;
+}

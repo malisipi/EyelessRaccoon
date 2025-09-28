@@ -1,0 +1,182 @@
+[
+    {
+        "type": "section",
+        "label": "Object",
+        "components": [
+            {
+                "type": "component",
+                "label": "Enabled",
+                "data_type": "bool",
+                "value_default": "true",
+                "mounted_as": "enabled"
+            },
+            {
+                "type": "component",
+                "label": "Name",
+                "data_type": "string",
+                "value_default": "__MISSING__",
+                "mounted_as": "name"
+            }
+        ]
+    },
+    {
+        "type": "section",
+        "label": "Transform",
+        "components": [
+            {
+                "type": "component",
+                "label": "Size",
+                "data_type": "vec2float",
+                "value_default": "[0,0]",
+                "mounted_as": "size"
+            },
+            {
+                "type": "component",
+                "label": "Position",
+                "data_type": "vec2float",
+                "value_default": "[0,0]",
+                "mounted_as": "position"
+            },
+            {
+                "type": "component",
+                "label": "Rotation",
+                "data_type": "float",
+                "value_default": "0",
+                "mounted_as": "rotation"
+            },
+            {
+                "type": "component",
+                "label": "Scale",
+                "data_type": "vec2float",
+                "value_default": "[1,1]",
+                "mounted_as": "scale"
+            }
+        ]
+    },
+    {
+        "type": "section",
+        "label": "Sprite Renderer",
+        "components": [
+            {
+                "type": "component",
+                "label": "Visible",
+                "data_type": "bool",
+                "value_default": "true",
+                "mounted_as": "visible"
+            },
+            {
+                "type": "component",
+                "label": "Color",
+                "data_type": "string",
+                "value_default": "#ffffffff",
+                "mounted_as": "materialColor"
+            },
+            {
+                "type": "component",
+                "label": "Flip",
+                "data_type": "vec2bool",
+                "value_default": "[false, false]",
+                "mounted_as": "flip"
+            },
+            {
+                "type": "component",
+                "label": "Z-Index",
+                "data_type": "long",
+                "value_default": "0",
+                "mounted_as": "zIndex"
+            },
+            {
+                "type": "component",
+                "label": "Texture Path",
+                "data_type": "string",
+                "value_default": "",
+                "mounted_as": "texture",
+                "mounted_with": "com.malisipi.EyelessRaccoon.loadTexture",
+                "mounted_type": "com.malisipi.EyelessRaccoon.ER_Texture",
+                "description": "Relative location to picture file"
+            }
+
+        ]
+    },
+    {
+        "type": "section",
+        "label": "Interactions",
+        "components": [
+            {
+                "type": "component",
+                "label": "Interactions Enabled",
+                "data_type": "bool",
+                "value_default": "false",
+                "mounted_as": "interactionsEnabled",
+                "description": "Will interaction events work"
+            },
+            {
+                "type": "component",
+                "label": "Touch Start",
+                "data_type": "function<long, int, float, float>",
+                "value_default": "",
+                "mounted_as": "touchStart",
+                "description": "Relative to screen, (id, x, y)"
+            },
+            {
+                "type": "component",
+                "label": "Touch End",
+                "data_type": "function<long, int, float, float>",
+                "value_default": "",
+                "mounted_as": "touchEnd",
+                "description": "Relative to screen, (id, x, y)"
+            },
+            {
+                "type": "component",
+                "label": "Touch Motion",
+                "data_type": "function<long, int, float, float>",
+                "value_default": "",
+                "mounted_as": "touchMotion",
+                "description": "Relative to screen, (id, x, y)"
+            },
+            {
+                "type": "component",
+                "label": "Click",
+                "data_type": "function<long, float, float>",
+                "value_default": "",
+                "mounted_as": "click",
+                "description": "Relative to object, (x, y)"
+            }
+        ]
+    },
+    {
+        "type": "section",
+        "label": "Text Rendering",
+        "components": [
+            {
+                "type": "component",
+                "label": "Text Enabled",
+                "data_type": "bool",
+                "value_default": "false",
+                "mounted_as": "textEnabled",
+                "description": "Will renders text"
+            },
+            {
+                "type": "component",
+                "label": "Text",
+                "data_type": "string",
+                "value_default": "",
+                "mounted_as": "text"
+            },
+            {
+                "type": "component",
+                "label": "Text Size",
+                "data_type": "int",
+                "value_default": "16",
+                "mounted_as": "textSize"
+            },
+            {
+                "type": "component",
+                "label": "Text Color",
+                "data_type": "string",
+                "value_default": "#ffffffff",
+                "mounted_as": "textColor"
+            }
+        ]
+    }
+]
